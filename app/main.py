@@ -31,6 +31,19 @@ async def unauthorized_redirect_handler(request: Request, exc: Exception):
         request=request, 
         name="401.html",
     )
-
+@app.get("/todos", response_class=HTMLResponse)
+async def get_todos(request: Request):
+    todos_data = [
+        {"task": "Finish Lab 7", "done": False},
+        {"task": "Deploy on Render", "done": True},
+        {"task": "Test Todos feature", "done": False},
+    ]
+    return templates.TemplateResponse(
+        "base.html",
+        {
+            "request": request,
+            "todos": todos_data,
+        }
+    )
 if __name__ == "__main__":
     uvicorn.run("app.main:app", host=get_settings().app_host, port=get_settings().app_port, reload=get_settings().env.lower()!="production")
